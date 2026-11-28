@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- 可选 `BrowserRuntimeAdapter`：为真实浏览器宿主提供租约、Tab、UI 动作、证据捕获、人工接管边界和资源释放契约；不把 Docker/Chrome 运行时加入核心依赖。
 - Codex 宿主回执质量门禁：`CodexAdapter.complete()` 校验非空 `summary` 与数组字段，异常回执进入带原因的失败状态。
 - 可选运行时探针：`CodexAdapter.probe_runtime()` 将静态回调声明与实际宿主探测结果分开记录。
 - `makecrew doctor` 就绪检查：分别报告本地工作区、全局入口、Skill、方法目录、宿主回调、RAG 和运行时探测状态；低副作用初始化最小元数据，不创建员工/对话、不安装 Skill、不修改全局入口。

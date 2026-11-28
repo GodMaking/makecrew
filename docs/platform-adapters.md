@@ -236,6 +236,21 @@ def open_thread(employee_id, project, role):
 
 ## 工具与 Skill 配置原则
 
+## 可选真实浏览器运行时
+
+`BrowserRuntimeAdapter` 是一个不绑定 Docker、Chrome 或 CDP 的宿主契约。像
+[Agent Browser Runtime](https://github.com/energypantry/agent-browser-runtime)
+这样的运行时可以实现这些回调：
+
+- `acquire_lease({agentId, taskId, domain, mode})`：为员工任务分配浏览器租约和 Tab；
+- `browser_action(lease_id, action, params)`：执行导航、输入、点击、滚动、截图或 HTML 捕获；
+- `release_lease(lease_id)`：释放任务资源；
+- `status_probe()`：返回运行时和扩展连接状态。
+
+适配器只接受有明确执行状态的回执；`planned` / `queued` 不会被当成执行证据。截图、HTML、提取结果等
+应通过 `artifact_refs` 回传给任务台账和 QA。登录、验证码、MFA 等人工接管仍由宿主运行时处理，
+MakeCrew 只记录暂停、恢复和证据，不接管 Cookie 或浏览器 Profile。
+
 按岗位配置能力，而不是把所有工具塞给每个员工：开发员工配置代码、测试和部署工具；研究员工配置搜索、文档和引用工具；内容员工配置文案、图像和视频工具；Skill 员工配置文件系统、搜索和 Skill 加载/验证能力。变更工具前先记录版本和回滚方法。
 
 ## P0 机制适配器
